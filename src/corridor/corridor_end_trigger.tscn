@@ -5,11 +5,31 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rt01h"]
 size = Vector2(640, 640)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ilg4u"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(320, 320, 2)
+angle_min = -41.49999
+angle_max = 195.50002
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 196, 0)
+scale_min = 8.0
+scale_max = 8.0
+turbulence_enabled = true
+
 [node name="CorridorEndTrigger" type="Area2D" unique_id=1132931833]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=162060898]
 shape = SubResource("RectangleShape2D_rt01h")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=554315758]
+visible = false
 scale = Vector2(5, 5)
 texture = ExtResource("1_ilg4u")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=785133300]
+amount = 64
+lifetime = 2.0
+preprocess = 4.0
+visibility_rect = Rect2(-320, -320, 640, 640)
+process_material = SubResource("ParticleProcessMaterial_ilg4u")

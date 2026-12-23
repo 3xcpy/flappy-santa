@@ -50,6 +50,7 @@ func _on_player_died() -> void: #NEW
 func _on_corridor_finished():
 	print("finished corridor, callee side")
 	new_corridor.bind(randi_range(0,3) * 90).call_deferred()
+	speed = lerp(speed, player.speed, 0.2)
 
 func new_corridor(rot: float):
 	push_forward_area.rotation_degrees = rot
