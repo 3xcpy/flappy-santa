@@ -6,8 +6,6 @@ var score = 0 #NEW
 var game_over = false #NEW
 var can_restart = false #NEW
 
-var corridor: Node2D
-
 @onready var player = $Player
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
@@ -42,13 +40,14 @@ func _on_player_died() -> void: #NEW
 
 func _on_corridor_finished():
 	print("finished corridor, callee side")
-	new_corridor(randi_range(0,3) * 90)
+	new_corridor.bind(randi_range(0,3) * 90).call_deferred()
 
 func new_corridor(rot: float):
-	print("new corridor")
+	print("new corridor: ", rot)
 	var c: Node2D = corridor_scene.instantiate()
 	add_child(c)
-	c.rotation = rot
+	c.position = Vector2(player.position.x, 320)
+	c.rotation_degrees = rot
 	c.get_child(0).scored.connect(_on_scored)
 	c.get_child(0).end_of_corridor.connect(_on_corridor_finished)
 	print(c.get_child(0))

@@ -31,15 +31,15 @@ var icicle_list = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	call_deferred("post_ready")
+
+
+func post_ready() -> void:
+	player = get_node("/root/Main").player
 	var et: Area2D = end_trigger_scene.instantiate()
 	add_child(et)
 	et.position.x = 1000
 	et.position.y = 320
 	et.body_entered.connect(_on_end_trigger_body_entered)
-
-
-func post_ready() -> void:
-	player = get_node("/root/Main").player
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
