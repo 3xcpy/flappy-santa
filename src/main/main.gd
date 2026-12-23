@@ -1,19 +1,28 @@
 extends Node
 
 @export var corridor_scene: PackedScene
+@export var speed: float = 150
 
 var score = 0 #NEW
 var game_over = false #NEW
 var can_restart = false #NEW
+var dir: Vector2
+var push_forward: bool
 
 @onready var player = $Player
 @onready var score_label = $UI/ScoreLabel #NEW
 @onready var message_label = $UI/MessageLabel #NEW
+@onready var screen = %Screen
+@onready var push_forward_area = %PushForward
 
 func _ready() -> void: #NEW
 	player.died.connect(_on_player_died)
 	#whenever the player emits "died", run the function at the bottom of this script
 	new_corridor(0)
+
+func _physics_process(delta: float) -> void:
+	if player.started and not game_over:
+		screen.position += dir * (speed if !push_forward else (speed * 2)) * delta
 
 func _process(_delta: float) -> void:
 	if player.started and not game_over:
@@ -43,11 +52,24 @@ func _on_corridor_finished():
 	new_corridor.bind(randi_range(0,3) * 90).call_deferred()
 
 func new_corridor(rot: float):
-	print("new corridor: ", rot)
+	push_forward_area.rotation_degrees = rot
+	dir = Vector2.from_angle(deg_to_rad(rot))
 	var c: Node2D = corridor_scene.instantiate()
 	add_child(c)
-	c.position = Vector2(player.position.x, 320)
+	c.position = player.position
 	c.rotation_degrees = rot
 	c.get_child(0).scored.connect(_on_scored)
 	c.get_child(0).end_of_corridor.connect(_on_corridor_finished)
 	print(c.get_child(0))
+	var tween = get_tree().create_tween()
+	tween.tween_property(screen, "position", player.position, 0.5)
+
+
+func _on_push_forward_body_exited(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		push_forward = false
+
+
+func _on_push_forward_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		push_forward = true

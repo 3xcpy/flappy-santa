@@ -9,6 +9,8 @@ var player: CharacterBody2D
 
 @export var icicles_scene: PackedScene
 @export var end_trigger_scene: PackedScene
+@export var min_length: float = 1000
+@export var max_length: float = 1000
 
 const SPACING = 450.0
 #how far apart each pair of icicles is
@@ -37,9 +39,10 @@ func post_ready() -> void:
 	player = get_node("/root/Main").player
 	var et: Area2D = end_trigger_scene.instantiate()
 	add_child(et)
-	et.position.x = 1000
+	et.position.x = randf_range(min_length, max_length)
 	et.position.y = 320
 	et.body_entered.connect(_on_end_trigger_body_entered)
+	%Parallax2D.position = Vector2.ZERO
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
