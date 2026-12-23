@@ -1,0 +1,48 @@
+[gd_scene format=4 uid="uid://du7i7en0ugs6o"]
+
+[ext_resource type="Script" uid="uid://u6366p88focm" path="res://src/corridor/corridor.gd" id="1_ny17v"]
+[ext_resource type="Texture2D" uid="uid://cnf854gcxy15p" path="res://icon.svg" id="1_rkby3"]
+[ext_resource type="PackedScene" uid="uid://cbia8aiblrwsw" path="res://src/icicles/icicles.tscn" id="2_ywirt"]
+[ext_resource type="PackedScene" uid="uid://bvebyoldwuu2y" path="res://src/corridor/corridor_end_trigger.tscn" id="3_vkh7v"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny17v"]
+texture = ExtResource("1_rkby3")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ywirt"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_ny17v")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkby3"]
+size = Vector2(3000, 64)
+
+[node name="CorridorOrigin" type="Node2D" unique_id=1101365227]
+
+[node name="Corridor" type="Node2D" parent="." unique_id=779790955]
+position = Vector2(0, -320)
+script = ExtResource("1_ny17v")
+icicles_scene = ExtResource("2_ywirt")
+end_trigger_scene = ExtResource("3_vkh7v")
+
+[node name="Parallax2D" type="Parallax2D" parent="Corridor" unique_id=401777191]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Corridor/Parallax2D" unique_id=1462042234]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAARAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ywirt")
+
+[node name="Borders" type="StaticBody2D" parent="Corridor" unique_id=1732206827]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Corridor/Borders" unique_id=1973442084]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_rkby3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Corridor/Borders" unique_id=1146104363]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_rkby3")
