@@ -2,7 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bc01u22b38lir" path="res://src/player/player.tscn" id="1_3eh75"]
 [ext_resource type="Script" uid="uid://dlru60na5sqey" path="res://src/main/main.gd" id="1_ab7mr"]
+[ext_resource type="Texture2D" uid="uid://gqnf6o14bvgf" path="res://assets/bg/0-Paint Layer 3.PNG" id="3_30cu5"]
 [ext_resource type="PackedScene" uid="uid://du7i7en0ugs6o" path="res://src/corridor/corridor.tscn" id="3_ab7mr"]
+[ext_resource type="Texture2D" uid="uid://l8u8cyrk62tp" path="res://assets/bg/1-Paint Layer 4.PNG" id="4_frqgp"]
+[ext_resource type="Texture2D" uid="uid://b5irw4w6gl82a" path="res://assets/bg/2-Paint Layer 5.PNG" id="5_2nke2"]
+[ext_resource type="Texture2D" uid="uid://53ttoyxp88ap" path="res://assets/bg/3-Paint Layer 6.PNG" id="6_km7bn"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ab7mr"]
 normal = Vector2(0, 1)
@@ -21,8 +25,6 @@ normal = Vector2(-1, 0)
 [node name="Main" type="Node" unique_id=1932846327]
 script = ExtResource("1_ab7mr")
 corridor_scene = ExtResource("3_ab7mr")
-
-[node name="Player" parent="." unique_id=535145203 instance=ExtResource("1_3eh75")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=725804420]
 
@@ -43,12 +45,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
-text = "Press space/click to jump"
+text = "Move with left and right arrows, space or up arrow to jump"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Screen" type="Node2D" parent="." unique_id=584653931]
 unique_name_in_owner = true
+
+[node name="0PaintLayer3" type="Sprite2D" parent="Screen" unique_id=1226317734]
+texture = ExtResource("3_30cu5")
 
 [node name="Camera2D" type="Camera2D" parent="Screen" unique_id=1985503505]
 
@@ -74,6 +79,35 @@ unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Screen/PushForward" unique_id=1252700044]
 shape = SubResource("WorldBoundaryShape2D_30cu5")
+
+[node name="Parallax2D" type="Parallax2D" parent="Screen" unique_id=1969436341]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 640)
+repeat_times = 3
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Screen/Parallax2D" unique_id=2095686961]
+texture = ExtResource("4_frqgp")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Screen" unique_id=1792368311]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(1152, 640)
+repeat_times = 3
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Screen/Parallax2D2" unique_id=1192452447]
+texture = ExtResource("5_2nke2")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Screen" unique_id=1358817373]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(1152, 640)
+repeat_times = 3
+follow_viewport = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Screen/Parallax2D3" unique_id=2021614553]
+texture = ExtResource("6_km7bn")
+
+[node name="Player" parent="." unique_id=535145203 instance=ExtResource("1_3eh75")]
 
 [connection signal="body_entered" from="Screen/PushForward" to="." method="_on_push_forward_body_entered"]
 [connection signal="body_exited" from="Screen/PushForward" to="." method="_on_push_forward_body_exited"]

@@ -1,21 +1,18 @@
 [gd_scene format=4 uid="uid://du7i7en0ugs6o"]
 
 [ext_resource type="Script" uid="uid://u6366p88focm" path="res://src/corridor/corridor.gd" id="1_ny17v"]
-[ext_resource type="Texture2D" uid="uid://cnf854gcxy15p" path="res://icon.svg" id="1_rkby3"]
 [ext_resource type="PackedScene" uid="uid://cbia8aiblrwsw" path="res://src/icicles/icicles.tscn" id="2_ywirt"]
 [ext_resource type="PackedScene" uid="uid://bvebyoldwuu2y" path="res://src/corridor/corridor_end_trigger.tscn" id="3_vkh7v"]
+[ext_resource type="Texture2D" uid="uid://klpqkch7v73o" path="res://assets/tile.png" id="4_vkh7v"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny17v"]
-texture = ExtResource("1_rkby3")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ab7mr"]
+texture = ExtResource("4_vkh7v")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-1:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ywirt"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_ny17v")
+sources/1 = SubResource("TileSetAtlasSource_ab7mr")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkby3"]
 size = Vector2(3000, 64)
@@ -35,7 +32,7 @@ repeat_times = 3
 ignore_camera_scroll = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Corridor/Parallax2D" unique_id=1462042234]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAARAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAkAAQAAAAAAAAARAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAADAAAAAQAAAAAAAAACAAAAAQAAAAAAAAABAAAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_ywirt")
 
 [node name="Borders" type="StaticBody2D" parent="Corridor" unique_id=1732206827]

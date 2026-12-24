@@ -39,7 +39,7 @@ func _on_scored() -> void: #NEW
 
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\npress space or click to try again"
+	message_label.text = "oh no, the reindeer are not impressed :(\njump to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart
@@ -48,7 +48,6 @@ func _on_player_died() -> void: #NEW
 
 
 func _on_corridor_finished():
-	print("finished corridor, callee side")
 	new_corridor.bind(randi_range(0,3) * 90).call_deferred()
 	speed = lerp(speed, player.speed, 0.2)
 
@@ -61,9 +60,9 @@ func new_corridor(rot: float):
 	c.rotation_degrees = rot
 	c.get_child(0).scored.connect(_on_scored)
 	c.get_child(0).end_of_corridor.connect(_on_corridor_finished)
-	print(c.get_child(0))
 	var tween = get_tree().create_tween()
 	tween.tween_property(screen, "position", player.position, 0.5)
+	$Screen/Parallax2D.position = player.position
 
 
 func _on_push_forward_body_exited(body: Node2D) -> void:

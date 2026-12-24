@@ -69,6 +69,5 @@ func spawn_icicles(x: float) -> void:
 
 func _on_end_trigger_body_entered(body: Node2D):
 	if body is CharacterBody2D:
-		print("finished corridor")
 		end_of_corridor.emit()
 		get_parent().queue_free()
