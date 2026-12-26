@@ -42,7 +42,9 @@ func post_ready() -> void:
 	et.position.x = randf_range(min_length, max_length)
 	et.position.y = 320
 	et.body_entered.connect(_on_end_trigger_body_entered)
-	%Parallax2D.position = Vector2.ZERO
+	#%Parallax2D.position = Vector2.ZERO
+	#%Parallax2D.screen_offset = global_position
+	# %Parallax2D.scroll_offset = Vector2.ZERO
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

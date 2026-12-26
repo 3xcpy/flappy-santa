@@ -7,7 +7,8 @@ var score = 0 #NEW
 var game_over = false #NEW
 var can_restart = false #NEW
 var dir: Vector2
-var push_forward: bool
+var push_forward: float
+var slow: bool = false
 
 @onready var player = $Player
 @onready var score_label = $UI/ScoreLabel #NEW
@@ -22,7 +23,7 @@ func _ready() -> void: #NEW
 
 func _physics_process(delta: float) -> void:
 	if player.started and not game_over:
-		screen.position += dir * (speed if !push_forward else (speed * 2)) * delta
+		screen.position += dir * (speed if !slow else (speed * 0.5)) * push_forward  * delta
 
 func _process(_delta: float) -> void:
 	if player.started and not game_over:
@@ -39,7 +40,7 @@ func _on_scored() -> void: #NEW
 
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\njump to try again"
+	message_label.text = "The grinch got you. Will you let that slide?\nJump to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart
@@ -49,15 +50,25 @@ func _on_player_died() -> void: #NEW
 
 func _on_corridor_finished():
 	new_corridor.bind(randi_range(0,3) * 90).call_deferred()
-	speed = lerp(speed, player.speed, 0.2)
+	player.speed *= 1.1
+	speed = player.speed * 0.9
 
 func new_corridor(rot: float):
 	push_forward_area.rotation_degrees = rot
+	print(rot)
+	if rot == -90 or rot == 270:
+		slow = true
+	else:
+		slow = false
+	if rot == 180 or rot == -180:
+		player.get_node("Sprite2D").flip_h = true
+	else:
+		player.get_node("Sprite2D").flip_h = false
 	dir = Vector2.from_angle(deg_to_rad(rot))
 	var c: Node2D = corridor_scene.instantiate()
-	add_child(c)
 	c.position = player.position
 	c.rotation_degrees = rot
+	add_child(c)
 	c.get_child(0).scored.connect(_on_scored)
 	c.get_child(0).end_of_corridor.connect(_on_corridor_finished)
 	var tween = get_tree().create_tween()
@@ -67,9 +78,11 @@ func new_corridor(rot: float):
 
 func _on_push_forward_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		push_forward = false
+		var t := get_tree().create_tween()
+		t.tween_property(self, "push_forward", 1.0, 2.0).set_ease(Tween.EASE_IN_OUT)
 
 
 func _on_push_forward_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		push_forward = true
+		var t := get_tree().create_tween()
+		t.tween_property(self, "push_forward", 3.0, 2.0).set_ease(Tween.EASE_IN_OUT)

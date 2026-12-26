@@ -45,7 +45,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
-text = "Move with left and right arrows, space or up arrow to jump"
+text = "Show the grinch who's boss!
+Move with left and right arrows or A and D, space, up arrow or W to jump"
 horizontal_alignment = 1
 vertical_alignment = 1
 
